@@ -60,7 +60,7 @@ export function makeCss (obj) {
   let str = JSON.stringify(flat, null, 2)
   str = str.replace(/"([^"]*)": {/g, '$1 {')
     .replace(/"([^"]*)"/g, '$1')
-    .replace(/(\w*-?\w*): ([\w\d .#]*),?/g, '$1: $2;')
+    .replace(/(\w*-?\w*): ([\w\d .#-]*),?/g, '$1: $2;')
     .replace(/},/g, '}\n')
     .replace(/ &([.:])/g, '$1')
 
