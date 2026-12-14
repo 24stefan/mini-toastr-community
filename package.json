@@ -1,6 +1,6 @@
 {
   "name": "mini-toastr-community",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Non-blocking toaster notifications",
   "type": "module",
   "main": "./mini-toastr.js",
@@ -13,19 +13,37 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["mini-toastr.js", "DISCLAIMER.md"],
+  "files": [
+    "mini-toastr.js",
+    "DISCLAIMER.md"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "lint": "eslint .",
     "test": "node --test",
     "prepublishOnly": "npm run lint && npm test"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/24stefan/mini-toastr-community.git" },
-  "keywords": ["toast", "toaster", "toastr", "notification", "notifications", "non-blocking", "mini-toastr-community"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/24stefan/mini-toastr-community.git"
+  },
+  "keywords": [
+    "toast",
+    "toaster",
+    "toastr",
+    "notification",
+    "notifications",
+    "non-blocking",
+    "mini-toastr-community"
+  ],
   "author": "",
   "license": "MIT",
-  "bugs": { "url": "https://github.com/24stefan/mini-toastr-community/issues" },
+  "bugs": {
+    "url": "https://github.com/24stefan/mini-toastr-community/issues"
+  },
   "homepage": "https://github.com/24stefan/mini-toastr-community#readme",
   "devDependencies": {
     "eslint": "^9.0.0",
