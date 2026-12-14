@@ -1,59 +1,35 @@
 {
-  "name": "mini-toastr",
-  "version": "0.8.2",
+  "name": "mini-toastr-community",
+  "version": "1.0.0",
   "description": "Non-blocking toaster notifications",
-  "main": "mini-toastr.js",
+  "type": "module",
+  "main": "./mini-toastr.js",
+  "module": "./mini-toastr.js",
+  "exports": {
+    ".": {
+      "import": "./mini-toastr.js",
+      "require": "./mini-toastr.js",
+      "default": "./mini-toastr.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["mini-toastr.js", "DISCLAIMER.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=20.19.0" },
   "scripts": {
-    "update": "ncu -a && npm update",
-    "test": "mocha --compilers js:babel-core/register ./test/**/*.spec.js",
-    "lint": "eslint ./"
+    "lint": "eslint .",
+    "test": "node --test",
+    "prepublishOnly": "npm run lint && npm test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/se-panfilov/mini-toastr.git"
-  },
-  "keywords": [
-    "non-blocking",
-    "notification",
-    "notifications",
-    "toaster",
-    "Toastr",
-    "toastr",
-    "mini-toastr",
-    "mini-toaster",
-    "miniToastr",
-    "miniToaster",
-    "toastrjs",
-    "toastr.js",
-    "mini-toastr.js",
-    "messages",
-    "errors"
-  ],
-  "author": "S.Panfilov <se-panfilov@ya.ru> (https://se-panfilov.github.io)",
+  "repository": { "type": "git", "url": "git+https://github.com/24stefan/mini-toastr-community.git" },
+  "keywords": ["toast", "toaster", "toastr", "notification", "notifications", "non-blocking", "mini-toastr-community"],
+  "author": "",
   "license": "MIT",
-  "private": false,
-  "bugs": {
-    "url": "https://github.com/se-panfilov/mini-toastr/issues"
-  },
-  "homepage": "https://github.com/se-panfilov/mini-toastr#readme",
+  "bugs": { "url": "https://github.com/24stefan/mini-toastr-community/issues" },
+  "homepage": "https://github.com/24stefan/mini-toastr-community#readme",
   "devDependencies": {
-    "babel": "6.23.0",
-    "babel-core": "6.26.0",
-    "babel-plugin-transform-es3-member-expression-literals": "6.22.0",
-    "babel-plugin-transform-es3-property-literals": "6.22.0",
-    "babel-preset-latest": "6.24.1",
-    "babili": "0.1.4",
-    "eslint": "5.0.1",
-    "eslint-config-standard": "11.0.0",
-    "eslint-friendly-formatter": "4.0.1",
-    "eslint-plugin-import": "2.13.0",
-    "eslint-plugin-node": "7.0.0",
-    "eslint-plugin-promise": "3.8.0",
-    "eslint-plugin-standard": "3.1.0",
-    "mocha": "5.2.0",
-    "require-dir": "1.0.0",
-    "run-sequence": "2.2.1",
-    "to-case": "2.0.0"
-  },
-  "dependencies": {}
+    "eslint": "^9.0.0",
+    "jsdom": "^25.0.0",
+    "neostandard": "^0.12.0"
+  }
 }

@@ -1,53 +1,40 @@
-# Deprecated / Unmaintained
-This project is no longer actively maintained. It may still work, but use it at your own risk.
-Please consider forking it if you need continued support.
+# mini-toastr-community
 
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/43efe3dd02c047f39bb3435e9c577092)](https://www.codacy.com/app/se-panfilov/mini-toastr?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=se-panfilov/mini-toastr&amp;utm_campaign=Badge_Grade)
-[![bitHound Overall Score](https://www.bithound.io/github/se-panfilov/mini-toastr/badges/score.svg)](https://www.bithound.io/github/se-panfilov/mini-toastr) [![bitHound Code](https://www.bithound.io/github/se-panfilov/mini-toastr/badges/code.svg)](https://www.bithound.io/github/se-panfilov/mini-toastr)
-[![Code Climate](https://codeclimate.com/github/se-panfilov/mini-toastr/badges/gpa.svg)](https://codeclimate.com/github/se-panfilov/mini-toastr)
-[![Build Status](https://travis-ci.org/se-panfilov/mini-toastr.svg?branch=master)](https://travis-ci.org/se-panfilov/mini-toastr)
-[![GitHub license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/se-panfilov/mini-toastr/blob/master/LICENSE)
 
-[![NPM](https://nodei.co/npm/mini-toastr.png?downloads=true&downloadRank=true&stars=true)](https://nodei.co/npm/mini-toastr/)
-[![JavaScript Style Guide](https://cdn.rawgit.com/feross/standard/master/badge.svg)](https://github.com/feross/standard)
-[![Package Quality](http://npm.packagequality.com/badge/mini-toastr.png)](http://packagequality.com/#?package=mini-toastr)
+A small, non-blocking notification library. No dependencies, no framework, just toasts.
 
-# mini-toastr
+This is a community-maintained continuation of [mini-toastr][1] by Sergei Panfilov. 
 
-[![Greenkeeper badge](https://badges.greenkeeper.io/se-panfilov/mini-toastr.svg)](https://greenkeeper.io/)
+## What's new
 
-**mini-toastr** - it's a small non-blocking notification library. No dependencies.
+- **Actively maintained again.** The original is deprecated; this one isn't.
+- **ESM and CommonJS.** `import` or `require`, both work.
+- **Safe to import anywhere.** Nothing touches the DOM until you call `init()`, so SSR and Node no longer crash on import.
+- **Safer by default.** Messages are rendered as text, icon attributes like `onerror` are rejected, and prototype pollution through style config is blocked.
+- **CSP friendly.** Pass a `nonce` and the injected `<style>` plays nicely with strict policies.
+- **Accessible.** Toasts get `role="alert"` / `role="status"` and the container is an `aria-live` region.
+- **Bug fixes.** Callbacks fire once (when the toast is removed), the fade-out no longer double-runs on click, calling `init()` twice no longer duplicates the container, and `setIcon` no longer mutates what you pass in.
+- **Smaller and simpler.** Still a single file, still zero dependencies, but the CSS generator is now plain and readable, and the build tooling is gone.
+- **Modern tooling.** Node 20.19+, ESLint 9, `node:test`, GitHub Actions.
 
-[Demo][2]
-
-================
-
-## Instalation
-
-1. Install
-
-via npm:
+## Installation
 
 ```shell
-npm i mini-toastr --save
+npm i mini-toastr-community
 ```
-
-or download [latest release][1]
-
-2. Include in project
-
-include in project:
-
 
 ```JS
-import miniToastr from 'mini-toastr' //ES6
+import miniToastr from 'mini-toastr-community' // ESM
+const miniToastr = require('mini-toastr-community') // CommonJS (Node 20.19+ / 22.12+)
 ```
 
-3. Init
+Then init it:
 
 ```JS
-miniToastr.init()// config can be passed here miniToastr.init(config)
+miniToastr.init() // config can be passed here: miniToastr.init(config)
 ```
+
+If you forget, the first toast will call `init()` for you.
 
 ## Usage
 
@@ -58,7 +45,8 @@ miniToastr.warn(message, title, timeout, cb, config)
 miniToastr.error(message, title, timeout, cb, config)
 ```
 
-*Attention:* You can specify your own types in global config: `miniToastr.init({types: {debug: 'debug'}})` and use it - `miniToastr.debug(message, title, timeout, cb, config)`
+You can add your own types: `miniToastr.init({types: {debug: 'debug'}})` and then `miniToastr.debug(message, title, timeout, cb, config)`.
+Names that clash with built-ins (`init`, `config`, `showMessage`, `setIcon`, `isInitialised`) are rejected.
 
 ## Methods arguments
 
@@ -66,118 +54,122 @@ miniToastr.error(message, title, timeout, cb, config)
 |---|---|---|---|---|
 | `message` | `String` | `undefined` | Yes | Message in notification |
 | `title` | `String` | `undefined` | No | Title for notification |
-| `timeout` | `Number` | `3000` | No | Time before notification gone |
-| `cb` | `Function` | `undefined` | No | Callback function |
-| `config` | `Object` | `undefined` | No | Local config for this menthod call |
+| `timeout` | `Number` | `3000` | No | Time before notification is gone |
+| `cb` | `Function` | `undefined` | No | Called once, when the notification is removed |
+| `config` | `Object` | `undefined` | No | Local config for this method call |
 
 ## Global config
 
-You can specify global config.
-
-Here is default config:
-
+Default config:
 
 ```JS
 const defaultConfig = {
-    types: TYPES,
-    animation: fadeOut,
-    timeout: 3000,
-    appendTarget: document.body,
-    node: document.createElement('div'),
-    style: {
-      //Styles
-    }
+  types: {ERROR, WARN, SUCCESS, INFO},
+  animation: fadeOut,
+  timeout: 3000,
+  icons: {},
+  appendTarget: null, // document.body on init
+  node: null, // a new div on init
+  allowHtml: false,
+  nonce: null,
+  style: {
+    // Styles
   }
+}
 ```
 
-| Name | Type | Default  | Description |
+| Name | Type | Default | Description |
 |---|---|---|---|
-| `types` | `Object` | `{error: 'error', warn: 'warn', success: 'success', info: 'info'}` | List of methods that would be accessable via `miniToastr` i.e. `miniToastr.success()`, `miniToastr.info()`, etc |
-| `animation` | `Function` | `fadeOut` | Function for remove notification. Can be overrrided |
+| `types` | `Object` | `{error: 'error', warn: 'warn', success: 'success', info: 'info'}` | Methods available on `miniToastr`, e.g. `miniToastr.success()` |
+| `animation` | `Function` | `fadeOut` | Function that removes a notification. Can be overridden |
 | `timeout` | `Number` | `3000` | Notification time of life |
-| `appendTarget` | `Node` | `document.body` | Dom element that miniToastr will be attached to |
-| `node` | `Node` | `document.createElement('div')` | Dom element for notification's container |
-| `style` | `Object` | Object of objects | Styles that would be applyied for notifications (after they wuld be translated from `js` to `css`  |
+| `appendTarget` | `Node` | `document.body` | DOM element miniToastr will be attached to |
+| `node` | `Node` | `document.createElement('div')` | DOM element for the notifications container |
+| `allowHtml` | `Boolean` | `false` | Render messages and titles as HTML. **Only use with content you trust** |
+| `nonce` | `String` | `null` | CSP nonce for the injected `<style>` element |
+| `style` | `Object` | Object of objects | Styles applied to notifications (translated from JS to CSS) |
 
-# Notifications structure
+## Notifications structure
 
 ```HTML
-<!-- Container-->
-<div id="mini-toastr" class="mini-toastr">
+<!-- Container -->
+<div id="mini-toastr" class="mini-toastr" aria-live="polite">
 
-    <!-- Notification 1-->
-    <div class="mini-toastr__notification -error">
+    <!-- Notification 1 -->
+    <div class="mini-toastr__notification -error" role="alert">
         <div class="mini-toastr-notification__title">My Title</div>
         <div class="mini-toastr-notification__message">My message</div>
     </div>
 
-    <!-- Notification 2-->
-    <div class="mini-toastr__notification -success">
+    <!-- Notification 2 -->
+    <div class="mini-toastr__notification -success" role="status">
         <div class="mini-toastr-notification__title">My Title 2</div>
+        <i class="your_class mini-toastr-notification__icon"></i> <!-- "img" or whatever works too -->
         <div class="mini-toastr-notification__message">My message 2</div>
-    </div>
-
-    <!-- Notification 3-->
-    <div class="mini-toastr__notification -warning">
-        <div class="mini-toastr-notification__title">My Title 3</div>
-        <i class="your_class mini-toastr-notification__icon"></i> <!-- You're able to use "img"or whatever instead-->
-        <div class="mini-toastr-notification__message">My message 3</div>
     </div>
 </div>
 ```
 
-You can override those classes in your styles or in global config:
+Override these classes in your own CSS, or in the global config:
 
 ```JS
 miniToastr.init({
-    style: {
-        'mini-toastr__notification': {
-          'mini-toastr-notification__message': {
-              'border-radius': '5px',
-              color: 'red'
-          }
-        }
+  style: {
+    '.mini-toastr__notification': {
+      '.mini-toastr-notification__message': {
+        'border-radius': '5px',
+        color: 'red'
+      }
     }
+  }
 })
 ```
 
 ## Adding an icon
 
-You're able to add icons
-
-```javascript
-//You can use any font icon
+```JS
+// Any font icon
 miniToastr.setIcon('error', 'i', {'class': 'fa fa-warning'})
 miniToastr.setIcon('info', 'i', {'class': 'fa fa-info-circle'})
-miniToastr.setIcon('success', 'i', {'class': 'fa fa-check-circle-o'})
 
-//Or image (or any other element)
+// Or an image (or any other element)
 miniToastr.setIcon('warn', 'img', {src: 'assets/img/demo-warn.png', style: 'vertical-align: bottom;'})
 ```
 
-Basically `setIcon` get 3 params:
+`setIcon` takes three params:
 
- - `type`(`String`) - `error`, `info`, `success`, or `warn`. So you can specify each event with custom icon
- - `nodeType`(`String`) - basically what kind of element it's has to be, e.g. `<i></i>` or `<img/>`
- - `attrs`(`Object`) - object with attributes for icon, such as `class`, `style`, or `src` (for `<img/>`)
+- `type` (`String`) - `error`, `info`, `success`, `warn`, or one of your own types
+- `nodeType` (`String`) - what kind of element to create, e.g. `i` or `img`
+- `attrs` (`Object`) - attributes such as `class`, `style` or `src`. Event handler attributes (`on*`) are ignored
 
- Usually you have to set `miniToastr.setIcon()` after `miniToastr.init()` but also you can do it on each toast call.
+Call it after `init()`. Your `class` gets `mini-toastr-notification__icon` appended, so you can style every icon from CSS.
 
- Keep in mind, that if you will add class like `miniToastr.setIcon('info', 'i', {'class': 'fa fa-info-circle'})`,
- your actual class will be `fa fa-info-circle mini-toastr-notification__icon`.
+## Security
 
- So you'll be able to customize all the icons with css
+Messages and titles are inserted as text. If you turn on `allowHtml`, escaping is on you. Please don't pass user input through it.
+
+## Browser support
+
+Any browser with ES2015+ support. No polyfills needed.
 
 
-## Browser support.
-Versions up to `v0.6.6` - All modern browsers (`ES5` support require). See [ECMAScript 5 compliant browsers][3].
-Versions `v0.7.0` and above - browsers with `ES6` support only
+
+## Contributing
+
+Issues and PRs are welcome.
+
+```shell
+npm install
+npm test
+npm run lint
+```
 
 ## License
 
 MIT License
 
 Copyright (c) 2016 Sergei Panfilov
+Copyright (c) 2026 mini-toastr-community contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -208,6 +200,4 @@ This project is provided "as is", without warranty of any kind. The authors and 
 
 For details, see the full [DISCLAIMER.md](DISCLAIMER.md) file.
 
-[1]: https://github.com/se-panfilov/mini-toastr/releases
-[2]: https://se-panfilov.github.io/mini-toastr/
-[3]: http://caniuse.com/#feat=es5
+[1]: https://github.com/se-panfilov/mini-toastr
