@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>mini-toastr-community | Demo</title>
+
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #fff;
+      --ink: #171923;
+      --muted: #697083;
+      --line: #e6e8ef;
+      --accent: #6658e8;
+      --green: #16865d;
+      --red: #d64b58;
+      --amber: #b7791f;
+      --blue: #3979cf;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      height: 70px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .nav, main, .footer-inner {
+      width: min(1080px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: white;
+      background: var(--accent);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 75px 0 55px;
+      max-width: 750px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: #eeecff;
+      border: 1px solid #e3dfff;
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 20px 0 14px;
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 600px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .chip {
+      font: 11px monospace;
+      color: #596075;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 9px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin: 20px 0 17px;
+    }
+
+    .section-head h2 {
+      font-size: 21px;
+      letter-spacing: -.04em;
+      margin: 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.3fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 15px 45px rgba(31,35,62,.06);
+    }
+
+    .panel-inner { padding: 22px; }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .toast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .toast-button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      padding: 14px;
+      cursor: pointer;
+      transition: .18s;
+      color: var(--ink);
+    }
+
+    .toast-button:hover {
+      transform: translateY(-2px);
+      border-color: #c9c3ff;
+      box-shadow: 0 7px 20px #5143d014;
+    }
+
+    .toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .toast-button b { display: block; font-size: 13px; }
+    .toast-button small { color: var(--muted); font-size: 11px; }
+
+    .success .toast-icon { color: var(--green); background: #e7f7ef; }
+    .info .toast-icon { color: var(--blue); background: #eaf2ff; }
+    .warning .toast-icon { color: var(--amber); background: #fff5df; }
+    .error .toast-icon { color: var(--red); background: #fff0f1; }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      color: #555d70;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 41px;
+      border: 1px solid var(--line);
+      background: #fbfcff;
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: #aaa2ff;
+      box-shadow: 0 0 0 3px #6658e81a;
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: white;
+      padding: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary:hover { background: #5143d0; }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .code-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 55px 0;
+    }
+
+    .code-panel { overflow: hidden; }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 17px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      background: #171923;
+      color: #e5e7f0;
+      font: 12px/1.8 monospace;
+    }
+
+    .copy {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 65px;
+    }
+
+    .feature {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      padding: 17px;
+    }
+
+    .feature strong { font-size: 12px; }
+    .feature p { color: var(--muted); font-size: 11px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .layout, .code-section { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav, main, .footer-inner {
+        width: calc(100% - 28px);
+      }
+
+      .nav-links { gap: 12px; }
+      .nav-links a:not(:last-child) { display: none; }
+      .toast-grid { grid-template-columns: 1fr; }
+      .panel-inner { padding: 17px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">m</span>
+        <span>
+          mini-toastr
+          <small>community edition</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#playground">Playground</a>
+        <a href="#usage">Usage</a>
+        <a href="https://www.npmjs.com/package/mini-toastr-community">npm</a>
+        <a href="https://github.com/24stefan/mini-toastr-community">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+   
+    <section id="playground">
+      <div class="section-head">
+        <div>
+          <h2>Try it out</h2>
+          <p>Trigger a notification and see how it behaves.</p>
+        </div>
+     
+      </div>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="panel-inner">
+            <div class="panel-title">
+              <strong>Notification types(demo):</strong>
+              <span>Click to preview</span>
+            </div>
+
+            <div class="toast-grid">
+              <button class="toast-button success" data-type="success">
+                <span class="toast-icon">✓</span>
+                <span><b>Success</b><small>Smth went right</small></span>
+              </button>
+
+              <button class="toast-button info" data-type="info">
+                <span class="toast-icon">i</span>
+                <span><b>Information</b><small>Smth important</small></span>
+              </button>
+
+              <button class="toast-button warning" data-type="warn">
+                <span class="toast-icon">!</span>
+                <span><b>Warning</b><small></small></span>
+              </button>
+
+              <button class="toast-button error" data-type="error">
+                <span class="toast-icon">×</span>
+                <span><b>Error</b><small>You're a loser</small></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-inner">
+            <div class="panel-title">
+              <strong>Custom notification</strong>
+              <span>YOUR MESSAGE</span>
+            </div>
+
+            <form id="custom-form">
+              <div class="field">
+                <label for="toast-title">Title</label>
+                <input id="toast-title" value="Hello there" maxlength="70">
+              </div>
+
+              <div class="field">
+                <label for="toast-message">Message</label>
+                <input id="toast-message"
+                  value="This toast came from your own input."
+                  maxlength="160" required>
+              </div>
+
+              <div class="field">
+                <label for="toast-type">Type</label>
+                <select id="toast-type">
+                  <option value="success">Success</option>
+                  <option value="info">Info</option>
+                  <option value="warn">Warning</option>
+                  <option value="error">Error</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="toast-timeout">
+                  Duration: <output id="timeout-value">3000</output> ms
+                </label>
+                <input id="toast-timeout" type="range"
+                  min="1000" max="8000" step="500" value="3000">
+              </div>
+
+              <button class="primary" type="submit">
+                Show notification ↗
+              </button>
+            </form>
+
+            <p class="hint">Tip: click a toast to dismiss it early.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="usage">
+      
+
+      <div class="code-section">
+        <div class="panel code-panel">
+          <div class="code-head">
+            <span>01. Install</span>
+            <button class="copy" data-copy="npm install mini-toastr-community">Copy</button>
+          </div>
+          <pre>npm install mini-toastr-community</pre>
+        </div>
+
+        <div class="panel code-panel">
+          <div class="code-head">
+            <span>02 / Use</span>
+            <button class="copy" data-copy="import miniToastr from 'mini-toastr-community'&#10;&#10;miniToastr.init()&#10;miniToastr.success('Saved successfully!')">Copy</button>
+          </div>
+          <pre>import miniToastr from 'mini-toastr-community'
+
+miniToastr.init()
+miniToastr.success('Saved successfully!')</pre>
+        </div>
+      </div>
+    </section>
+
+   
+  
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+   
+      <span>MIT License · <a href="https://github.com/24stefan/mini-toastr-community">View source ↗</a></span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import miniToastr from 'https://esm.sh/mini-toastr-community@latest';
+
+    miniToastr.init({
+      timeout: 3000,
+      style: {
+        '.mini-toastr': {
+          position: 'fixed',
+          top: '20px',
+          right: '20px',
+          left: 'auto',
+          bottom: 'auto',
+          'z-index': '99999',
+          width: 'min(440px, calc(100vw - 40px))',
+          'pointer-events': 'none'
+        },
+        '.mini-toastr__notification': {
+          display: 'flex',
+          'align-items': 'center',
+          'min-height': '76px',
+          width: '100%',
+          padding: '20px 22px',
+          margin: '0 0 12px',
+          background: '#ffffff',
+          color: '#202334',
+          opacity: '1',
+          border: '1px solid #e7e8f0',
+          'border-left': '5px solid #6658e8',
+          'border-radius': '14px',
+          'box-shadow': '0 16px 42px rgba(22,25,45,.18)',
+          'font-family': 'Inter, system-ui, sans-serif',
+          'font-size': '15px',
+          'pointer-events': 'auto',
+          '&.-success': { 'border-left-color': '#16865d' },
+          '&.-info': { 'border-left-color': '#3979cf' },
+          '&.-warn': { 'border-left-color': '#d49a2a' },
+          '&.-error': { 'border-left-color': '#d64b58' }
+        },
+        '.mini-toastr-notification__title': {
+          'font-size': '16px',
+          'font-weight': '750',
+          'margin-right': '7px'
+        },
+        '.mini-toastr-notification__message': {
+          width: 'auto',
+          padding: '0',
+          color: '#626a7d',
+          'font-size': '14px',
+          'line-height': '1.5'
+        }
+      }
+    });
+
+    const examples = {
+      success: ['Changes saved', 'Your work has been saved successfully.'],
+      info: ['Quick update', 'There is something new for you to check out.'],
+      warn: ['Heads up', 'This action may need your attention.'],
+      error: ['Something went wrong', 'We could not complete that request.']
+    };
+
+    document.querySelectorAll('[data-type]').forEach(button => {
+      button.addEventListener('click', () => {
+        const type = button.dataset.type;
+        const [title, message] = examples[type];
+
+        miniToastr[type](message, title);
+      });
+    });
+
+    const timeout = document.querySelector('#toast-timeout');
+    const timeoutValue = document.querySelector('#timeout-value');
+
+    timeout.addEventListener('input', () => {
+      timeoutValue.value = timeout.value;
+    });
+
+    document.querySelector('#custom-form').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const title = document.querySelector('#toast-title').value.trim();
+      const message = document.querySelector('#toast-message').value.trim();
+      const type = document.querySelector('#toast-type').value;
+      const duration = Number(timeout.value);
+
+      if (!message) return;
+
+      miniToastr[type](message, title || undefined, duration);
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+
+          button.textContent = 'Copied';
+
+          setTimeout(() => {
+            button.textContent = 'Copy';
+          }, 1200);
+        } catch {
+          button.textContent = 'Copy unavailable';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
